@@ -1,0 +1,7 @@
+#[student@master prod]$ cat ./tasks/install.yml
+- name: install httpd app
+  tags:
+    - install
+  dnf:
+    name: "{{ pkg }}"
+    state: latest

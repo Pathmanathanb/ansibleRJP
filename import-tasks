@@ -1,0 +1,6 @@
+#[student@master prod]$ cat ./10.import-playbook.yml
+#import playbooks
+- name: deploy frontend webserver
+  ansible.builtin.import_playbook: "playbookwebserver"
+- name: deploy backend dbservers
+  ansible.builtin.import_playbook: "playbookdbservers"

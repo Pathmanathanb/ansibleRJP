@@ -1,0 +1,14 @@
+#create diskfree report save in /tmp/diskreport.txt on allservers group
+- name: create diskfree report
+  hosts: allservers
+  tasks:
+    - name: get the diskfree report
+      ansible.builtin.shell: df -h >/tmp/diskreport.txt
+    - name:  output /tmp/diskreport.txt
+      ansible.builtin.command: cat /tmp/diskreport.txt
+      register: diskreport
+    - name: view the report
+      ansible.builtin.debug:
+       msg: "{{ diskreport.stdout_lines }}"
+       
+

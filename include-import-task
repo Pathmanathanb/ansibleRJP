@@ -1,0 +1,16 @@
+#[student@master prod]$ cat ./11.includeimport-tasks.yml
+- name: use include or import tasks
+  hosts: webservers
+  tasks:
+    - name: get system ip 
+      shell: hostname -i
+    - name: include task on install
+      include_tasks: tasks/install-pkg
+      vars: 
+        pkg: httpd
+    - name: import tasks of copy.yml 1000tasks
+      import_tasks: tasks/copy
+    - name: inclued task service
+      include_tasks: tasks/service
+      vars:
+        appservice: httpd 
